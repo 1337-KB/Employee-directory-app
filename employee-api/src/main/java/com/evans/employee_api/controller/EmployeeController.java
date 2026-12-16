@@ -4,6 +4,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.evans.employee_api.model.Employee;
 import com.evans.employee_api.service.EmployeeService;
+import com.evans.employee_api.repository.EmployeeRepository;
 
 
 @CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")
@@ -30,13 +32,13 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public List<Employee> getEmployees() {
-        return service.getEmployees();
+    public List<Employee> getEmployees(Authentication authentication) {
+        return service.getEmployees(authentication.getName());
     }
-
+    
     @GetMapping("/{id}")
-    public ResponseEntity<Employee> getEmployee(@PathVariable String id) {
-        Employee employee = service.getEmployeeById(id);
+    public ResponseEntity<Employee> getEmployee(@PathVariable String id, Authentication authentication) {
+        Employee employee = service.getEmployeeById(id, authentication.getName());
         if (employee != null) {
             return ResponseEntity.ok(employee);
         }
@@ -44,9 +46,9 @@ public class EmployeeController {
     }
 
     @PostMapping
-    public Employee createEmployee(@RequestBody Employee employee) {
+    public Employee createEmployee(@RequestBody Employee employee, Authentication authentication) {
         log.info("Received POST request to create employee: {}", employee);
-        Employee saved = service.createEmployee(employee);
+        Employee saved = service.createEmployee(employee, authentication.getName());
         log.info("Employee saved successfully with ID: {}", saved != null ? saved.getId() : "null");
         return saved;
     }

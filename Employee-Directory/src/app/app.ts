@@ -1,5 +1,5 @@
-import { Component, ViewChild } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, ViewChild } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 import { Menu } from './features/menu/menu';
 
 @Component({
@@ -10,6 +10,7 @@ import { Menu } from './features/menu/menu';
   styleUrl: './app.css'
 })
 export class App {
+  router = inject(Router);
   @ViewChild(Menu) menu!: Menu;
 
   toggleMenu() {

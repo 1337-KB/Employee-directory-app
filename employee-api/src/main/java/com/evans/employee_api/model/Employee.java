@@ -1,9 +1,12 @@
 package com.evans.employee_api.model;
 
+import org.hibernate.annotations.UuidGenerator;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import org.hibernate.annotations.UuidGenerator;
 
 @Entity
 @Table(name = "employees")
@@ -21,6 +24,10 @@ public class Employee {
     
     private String email;
 
+    @ManyToOne 
+    @JoinColumn(name = "employee_id")
+    private AppUser user;
+
     public Employee() {
     }
 
@@ -36,6 +43,11 @@ public class Employee {
         this.lastName = lastName;
         this.role = role;
         this.email = email;
+    }
+
+
+    public void setUser(AppUser user) {
+        this.user = user;
     }
 
     public String getId() {

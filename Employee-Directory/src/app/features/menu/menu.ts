@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../services/auth';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, CommonModule],
@@ -10,6 +11,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
 })
 export class Menu {
+  authService = inject(AuthService);
   isSidebarOpen = signal(false);
 
   toggleSidebar() {
@@ -21,7 +23,8 @@ export class Menu {
   }
 
   logout() {
-    console.log('User logged out');
+    this.authService.logout();
+    this.closeSidebar();
   }
 }
 

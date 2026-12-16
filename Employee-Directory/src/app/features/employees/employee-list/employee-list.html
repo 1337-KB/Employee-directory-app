@@ -1,5 +1,5 @@
 <input type="text" placeholder="Search employees" #searchBox (input)="searchText.set(searchBox.value)">
-<div><a routerLink="/employees/add">
+<div><a routerLink="/employees/add" style="margin: 10px; display: inline-block;">
   Add Employee
 </a></div>
 @if (loading()) {

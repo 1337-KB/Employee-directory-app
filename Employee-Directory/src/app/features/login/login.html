@@ -1,0 +1,21 @@
+<div class="page">
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    <h1>Login</h1>
+    <label for="username">Username</label>
+    <input id="username" formControlName="username" type="text" style="margin-bottom: 10px;">
+    <br>
+    <label for="password">Password</label>
+    <input id="password" formControlName="password" type="password">
+    @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched){
+        <span style="display: block; color: red;"> Username is required</span>
+    }
+    @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched){
+        <span style="display: block; color: red;"> Password is required</span>
+    }
+
+    <button type="submit">Login</button>
+    <div>
+        <a href="/register" routerLink="/register">Register</a>
+    </div>
+    </form>
+</div>
